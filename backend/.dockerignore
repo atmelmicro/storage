@@ -1,0 +1,14 @@
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.exe
+storage-server
+mouser.key
+.env
+.env.*
+.git
+.gitignore
+Dockerfile
+docker-compose.yml

@@ -1,0 +1,19 @@
+services:
+  storage-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # Or pull the prebuilt image published by GitHub Actions:
+    # image: ghcr.io/<owner>/<repo>-backend:latest
+    ports:
+      - "8080:8080"
+    environment:
+      ADDR: ":8080"
+      DB_PATH: "/data/storage.db"
+      # MOUSER_API_KEY: "your-mouser-api-key"
+    volumes:
+      - storage-data:/data
+    restart: unless-stopped
+
+volumes:
+  storage-data:

@@ -1,0 +1,65 @@
+<resources>
+    <string name="app_name">Storage</string>
+    <string name="tab_c_code">C-Code</string>
+    <string name="tab_data_matrix">Data Matrix</string>
+
+    <string name="status_scanning">Scanning</string>
+    <string name="status_locked">Code Found</string>
+    <string name="status_part_found">Part Found</string>
+
+    <string name="viewfinder_hint">Align the label inside the frame</string>
+    <string name="extracted_code_label">Extracted C-Code</string>
+    <string name="point_camera_prompt">Point camera at a component label</string>
+    <string name="format_hint">Reads the 2nd line code (C + 4–10 digits)</string>
+
+    <string name="dm_viewfinder_hint">Align the 2D Data Matrix inside the square</string>
+    <string name="dm_extracted_part_label">Part Number</string>
+    <string name="dm_point_camera_prompt">Point camera at a 2D Data Matrix</string>
+    <string name="dm_format_hint">Extracts 1P / P part number from ANSI MH10.8.2 labels</string>
+    <string name="dm_field_badge">Field %1$s</string>
+    <string name="dm_unrecognized_live">Data Matrix detected — no 1P or P part field found</string>
+    <string name="dm_error_no_barcode_in_photo">No 2D Data Matrix found in that photo.</string>
+    <string name="dm_error_no_part_in_barcode">Data Matrix read, but no 1P / P part number field was found.</string>
+
+    <string name="action_copy">Copy</string>
+    <string name="action_copied">Copied</string>
+    <string name="action_scan_next">Scan Next</string>
+    <string name="action_pick_photo">Scan Photo</string>
+    <string name="action_toggle_flash">Toggle flashlight</string>
+
+    <string name="permission_title">Camera Access Needed</string>
+    <string name="permission_rationale">Allow camera access to scan component labels and 2D Data Matrix barcodes.</string>
+    <string name="permission_grant">Allow Camera</string>
+    <string name="permission_open_settings">Open Settings</string>
+
+    <string name="error_no_code_in_photo">No valid C-code (C + 4–10 digits) found in that photo.</string>
+    <string name="error_photo_read">Could not read the selected photo.</string>
+    <string name="copied_snackbar">Copied %1$s to clipboard</string>
+    <string name="recent_scans_label">Recent</string>
+
+    <string name="lookup_loading">Looking up component…</string>
+    <string name="lookup_not_found">Component not found in catalog.</string>
+    <string name="lookup_error_prefix">Lookup failed: %1$s</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_open_datasheet">Datasheet</string>
+
+    <string name="quantity_label">Qty</string>
+    <string name="location_label">Location</string>
+    <string name="action_save_db">Save</string>
+    <string name="action_saving_db">Saving…</string>
+    <string name="saved_db_total">Saved to database (total qty: %1$d)</string>
+    <string name="saved_db_snackbar">Saved %1$s (total qty: %2$d)</string>
+    <string name="save_db_error">Save failed: %1$s</string>
+
+    <string name="action_server_settings">Server settings</string>
+    <string name="server_settings_title">Backend Server</string>
+    <string name="server_url_label">Server URL</string>
+    <string name="server_url_placeholder">http://192.168.1.100:8080</string>
+    <string name="action_test_connection">Test</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="server_test_ok">Connected</string>
+    <string name="server_test_failed">Failed: %1$s</string>
+    <string name="local_network_permission_needed">Local network permission is required on Android 17 to reach your LAN server.</string>
+    <string name="local_network_permission_denied">Local network access denied. Enable it in App Settings to reach your LAN server.</string>
+    <string name="action_allow_local_network">Allow Local Network</string>
+</resources>

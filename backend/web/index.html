@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>parts</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="filter-group">
+        <div class="group-label">Categories</div>
+        <ul id="category-list" class="filter-list"></ul>
+      </div>
+
+      <div class="filter-group">
+        <div class="group-label">Source</div>
+        <ul id="source-list" class="filter-list">
+          <li><button type="button" data-source="" class="active"><span>All</span></button></li>
+          <li><button type="button" data-source="LCSC"><span>LCSC</span></button></li>
+          <li><button type="button" data-source="MOUSER"><span>Mouser</span></button></li>
+          <li><button type="button" data-source="MANUAL"><span>Manual</span></button></li>
+        </ul>
+      </div>
+
+      <div class="filter-group">
+        <div class="group-label">Stock</div>
+        <ul id="stock-list" class="filter-list">
+          <li><button type="button" data-stock="" class="active"><span>All</span></button></li>
+          <li><button type="button" data-stock="true"><span>In stock</span></button></li>
+          <li><button type="button" data-stock="zero"><span>Out of stock</span></button></li>
+        </ul>
+      </div>
+
+      <button type="button" id="reset-filters" class="reset-btn" hidden>Reset filters</button>
+    </aside>
+
+    <main class="main">
+      <div class="toolbar">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search part, C-code, value, manufacturer, package, description, location... (/)"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <select id="sort-select" aria-label="Sort">
+          <option value="updated_at:desc">Sort: Updated</option>
+          <option value="part:asc">Sort: Part # (A-Z)</option>
+          <option value="quantity:desc">Sort: Qty (high-low)</option>
+          <option value="quantity:asc">Sort: Qty (low-high)</option>
+          <option value="manufacturer:asc">Sort: Manufacturer</option>
+          <option value="category:asc">Sort: Category</option>
+        </select>
+        <div id="summary-stats" class="stats">0 items · 0 pcs</div>
+        <button type="button" id="toggle-add-btn" class="btn">+ Add</button>
+      </div>
+
+      <datalist id="category-datalist"></datalist>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-part">Part #</th>
+              <th class="col-code">Code</th>
+              <th class="col-mfr">Manufacturer</th>
+              <th class="col-cat">Category</th>
+              <th class="col-val">Value</th>
+              <th class="col-pkg">Pkg</th>
+              <th class="col-desc">Description</th>
+              <th class="col-loc">Location</th>
+              <th class="col-qty">Qty</th>
+              <th class="col-act"></th>
+            </tr>
+          </thead>
+          <tbody id="parts-tbody"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state" hidden>No matching components.</div>
+      </div>
+    </main>
+  </div>
+
+  <div id="add-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="add-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="add-modal-title" class="modal-title">Add Part</h2>
+        <button type="button" id="close-add-modal-btn" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <form id="add-form" class="modal-body">
+        <div class="field">
+          <label for="add-code">Source &amp; Code</label>
+          <div class="lookup-row">
+            <select id="add-source" aria-label="Source">
+              <option value="LCSC">LCSC</option>
+              <option value="MOUSER">Mouser</option>
+              <option value="MANUAL">Manual</option>
+            </select>
+            <input id="add-code" type="text" placeholder="C-code or Part #" required>
+            <button type="button" id="add-lookup-btn" class="btn">Lookup</button>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="add-mfr-pn">Mfr Part #</label>
+            <input id="add-mfr-pn" type="text" placeholder="Manufacturer part number">
+          </div>
+          <div class="field">
+            <label for="add-mfr">Manufacturer</label>
+            <input id="add-mfr" type="text" placeholder="Manufacturer">
+          </div>
+        </div>
+
+        <div class="field-grid field-grid-3">
+          <div class="field">
+            <label for="add-category">Category</label>
+            <input id="add-category" type="text" placeholder="Category" list="category-datalist">
+          </div>
+          <div class="field">
+            <label for="add-value">Value</label>
+            <input id="add-value" type="text" placeholder="e.g. 10kΩ, 100nF" class="mono">
+          </div>
+          <div class="field">
+            <label for="add-package">Package</label>
+            <input id="add-package" type="text" placeholder="e.g. 0603, SOT-23">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="add-desc">Description</label>
+          <input id="add-desc" type="text" placeholder="Component description">
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="add-qty">Quantity</label>
+            <input id="add-qty" type="number" min="0" value="1" class="mono" required>
+          </div>
+          <div class="field">
+            <label for="add-location">Location</label>
+            <input id="add-location" type="text" placeholder="Optional (e.g. A1, bin 3)">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <div id="add-status" class="status-line" hidden></div>
+          <div class="modal-actions">
+            <button type="button" id="cancel-add-modal-btn" class="btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
